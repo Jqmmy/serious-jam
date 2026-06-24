@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://d1edadbwgdock"]
+
+[ext_resource type="Script" uid="uid://blxbcav7wa7hy" path="res://scenes/main_level.gd" id="1_6we3w"]
+[ext_resource type="PackedScene" uid="uid://bw2n1usol2mt3" path="res://prefabs/player/player.tscn" id="1_ufxs0"]
+[ext_resource type="PackedScene" uid="uid://uwgld2lr3kkm" path="res://assets/blend files/business man.blend" id="2_6we3w"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ufxs0"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_6we3w"]
+sky_material = SubResource("ProceduralSkyMaterial_ufxs0")
+
+[sub_resource type="Environment" id="Environment_qmak7"]
+background_mode = 2
+sky = SubResource("Sky_6we3w")
+glow_enabled = true
+
+[node name="main level" type="Node3D" unique_id=37241883]
+script = ExtResource("1_6we3w")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1215257840]
+environment = SubResource("Environment_qmak7")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2016244042]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="." unique_id=1121738995]
+use_collision = true
+radius = 10.0
+height = 0.1
+sides = 32
+
+[node name="Player" parent="." unique_id=960198826 instance=ExtResource("1_ufxs0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38590717, -4.7683716e-07, 0.12781572)
+
+[node name="Node3D" type="Node3D" parent="." unique_id=1645490074]
+
+[node name="business man" parent="Node3D" unique_id=1958302580 instance=ExtResource("2_6we3w")]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, -5.801917, -15.303)

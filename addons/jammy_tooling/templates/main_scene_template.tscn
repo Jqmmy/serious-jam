@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://btyk0tinr2ypi"]
+
+[ext_resource type="Script" uid="uid://bfkip38615b7e" path="res://addons/jammy_tooling/templates/main_scene.gd" id="1_06xs4"]
+[ext_resource type="Texture2D" uid="uid://bl8kjd6oibvr8" path="res://addons/jammy_tooling/Bun Games logo/logo_vertical_monochrome_dark.png" id="2_yqc3l"]
+[ext_resource type="Texture2D" uid="uid://cusyntffuni7q" path="res://addons/jammy_tooling/Bun Games logo/Bun_Game_Logo_White.png" id="3_sa4i2"]
+
+[node name="main scene template" type="Control" unique_id=743807855 node_paths=PackedStringArray("play_button", "settings_button", "quit_button")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_06xs4")
+godot_icon = ExtResource("2_yqc3l")
+logo_icon = ExtResource("3_sa4i2")
+play_button = NodePath("VBoxContainer/Button")
+play_scene = &"uid://co5ybmfftxcg7"
+settings_button = NodePath("VBoxContainer/Button2")
+quit_button = NodePath("VBoxContainer/Button3")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1545164597]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=1141176256]
+layout_mode = 2
+theme_override_font_sizes/font_size = 87
+text = "TITLE"
+
+[node name="Button" type="Button" parent="VBoxContainer" unique_id=1969721640]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Play"
+
+[node name="Button2" type="Button" parent="VBoxContainer" unique_id=1809096610]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Settings"
+
+[node name="Button3" type="Button" parent="VBoxContainer" unique_id=963703091]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Quit"
+
+[node name="BG color" type="ColorRect" parent="." unique_id=1677948808]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="center Icon" type="TextureRect" parent="BG color" unique_id=1061329820]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_yqc3l")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="swipe color" type="ColorRect" parent="BG color" unique_id=634135027]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0

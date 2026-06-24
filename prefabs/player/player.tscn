@@ -1,0 +1,166 @@
+[gd_scene format=3 uid="uid://bw2n1usol2mt3"]
+
+[ext_resource type="Script" uid="uid://dtvw5eyo4j78l" path="res://prefabs/player/player.gd" id="1_rdx4y"]
+[ext_resource type="PackedScene" uid="uid://c0bhtpw3aju61" path="res://assets/blend files/fat boy.blend" id="1_sxsrd"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_rdx4y"]
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 0.1
+emission_ring_radius = 0.25
+emission_ring_inner_radius = 0.0
+emission_ring_cone_angle = 90.0
+direction = Vector3(0, 0, 1)
+spread = 30.0
+initial_velocity_min = 0.95
+initial_velocity_max = 0.95
+gravity = Vector3(0, 0, 0)
+scale_min = 0.75
+scale_max = 1.25
+
+[sub_resource type="BoxMesh" id="BoxMesh_wv1mm"]
+size = Vector3(0.1, 0.1, 0.1)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_a20st"]
+radius = 0.25
+height = 1.0
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_rdx4y"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_wv1mm"]
+animation = &"walk"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_binfn"]
+animation = &"jump"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_klv5p"]
+animation = &"falling"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_iylwk"]
+filters = ["Armature/Skeleton3D:foot-l", "Armature/Skeleton3D:foot-r", "Armature/Skeleton3D:leg-l", "Armature/Skeleton3D:leg-r", "Armature/Skeleton3D:pelvis-l", "Armature/Skeleton3D:pelvis-r"]
+mix_mode = 1
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ev8v4"]
+animation = &"fart"
+
+[sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_vhck3"]
+input_0/name = "on ground"
+input_0/auto_advance = false
+input_0/break_loop_at_end = false
+input_0/reset = true
+input_1/name = "in air"
+input_1/auto_advance = false
+input_1/break_loop_at_end = false
+input_1/reset = true
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_2c4n1"]
+fadein_time = 0.1
+fadeout_time = 0.1
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_oo3uv"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_uaaxc"]
+graph_offset = Vector2(-906.13904, -127.48921)
+nodes/output/position = Vector2(240, -20)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_klv5p")
+nodes/Animation/position = Vector2(-720, 100)
+"nodes/Animation 2/node" = SubResource("AnimationNodeAnimation_rdx4y")
+"nodes/Animation 2/position" = Vector2(-680, -240)
+nodes/fart_anim/node = SubResource("AnimationNodeAnimation_ev8v4")
+nodes/fart_anim/position = Vector2(-180, 120)
+"nodes/Animation 4/node" = SubResource("AnimationNodeAnimation_wv1mm")
+"nodes/Animation 4/position" = Vector2(-680, -80)
+nodes/fart/node = SubResource("AnimationNodeOneShot_iylwk")
+nodes/fart/position = Vector2(40, -20)
+"nodes/walk mix/node" = SubResource("AnimationNodeBlend2_oo3uv")
+"nodes/walk mix/position" = Vector2(-520, -200)
+"nodes/gound trans/node" = SubResource("AnimationNodeTransition_vhck3")
+"nodes/gound trans/position" = Vector2(-240, -140)
+nodes/jump/node = SubResource("AnimationNodeOneShot_2c4n1")
+nodes/jump/position = Vector2(-440, 80)
+"nodes/Animation 5/node" = SubResource("AnimationNodeAnimation_binfn")
+"nodes/Animation 5/position" = Vector2(-700, 280)
+node_connections = [&"output", 0, &"fart", &"fart", 0, &"gound trans", &"fart", 1, &"fart_anim", &"walk mix", 0, &"Animation 2", &"walk mix", 1, &"Animation 4", &"gound trans", 0, &"walk mix", &"gound trans", 1, &"jump", &"jump", 0, &"Animation", &"jump", 1, &"Animation 5"]
+
+[node name="Player" type="CharacterBody3D" unique_id=960198826]
+script = ExtResource("1_rdx4y")
+
+[node name="pivot" type="Node3D" parent="." unique_id=2117129872]
+
+[node name="SpringArm3D" type="SpringArm3D" parent="pivot" unique_id=988769880]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+spring_length = 2.0
+
+[node name="camera" type="Camera3D" parent="pivot/SpringArm3D" unique_id=1192114166]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5)
+
+[node name="turn_ref" type="Node3D" parent="pivot" unique_id=494762557]
+
+[node name="fat boy" parent="." unique_id=1868715642 instance=ExtResource("1_sxsrd")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="Skeleton3D" parent="fat boy/Armature" parent_id_path=PackedInt32Array(1868715642, 227847110) index="0" unique_id=416030878]
+bones/1/position = Vector3(-3.4889826e-08, 0.001681231, 0.14633855)
+bones/1/rotation = Quaternion(0.7071068, -2.512148e-15, 1.6858739e-07, 0.7071068)
+bones/3/rotation = Quaternion(4.1689883e-22, 3.5527137e-15, 1.6411263e-21, 1)
+bones/4/rotation = Quaternion(0.127455, -1.41038355e-14, 3.0387632e-08, 0.99184436)
+bones/5/rotation = Quaternion(3.7252894e-09, 1.4654944e-14, 8.8817784e-16, 1)
+bones/7/position = Vector3(0.0807042, 0.19245446, 0.17676778)
+bones/8/position = Vector3(-0.080704294, 0.19245458, 0.17676774)
+bones/9/rotation = Quaternion(0.53705055, 0.47678027, 0.5203996, -0.46199763)
+bones/10/rotation = Quaternion(-0.54767185, 0.0030119983, 0.006094574, 0.8366657)
+bones/11/rotation = Quaternion(0.016797818, 0.015580559, -9.002782e-05, 0.9997375)
+bones/14/rotation = Quaternion(-0.54770297, 0.010229303, 0.0031258215, 0.83660454)
+bones/15/rotation = Quaternion(0.016798008, -0.016795723, 2.2488763e-05, 0.99971783)
+bones/16/rotation = Quaternion(-0.5012632, 0.48090193, 0.53060997, -0.48571777)
+bones/17/position = Vector3(-2.3895854e-08, 0.0016812327, 0.10659937)
+bones/17/scale = Vector3(0.99999994, 0.9999999, 0.99999994)
+bones/18/rotation = Quaternion(-0.44445422, -0.44622958, 0.4896377, 0.602988)
+bones/19/rotation = Quaternion(-0.40008327, 2.0776596e-08, 1.0476895e-08, 0.9164788)
+bones/20/position = Vector3(-2.5787603e-08, 0.0016812342, 0.10659936)
+bones/20/rotation = Quaternion(-0.03411642, -0.038602926, 0.6613438, 0.74831164)
+bones/20/scale = Vector3(1.0000001, 0.9999999, 0.9999998)
+bones/22/rotation = Quaternion(-0.40008324, 4.4975977e-08, 1.0269321e-08, 0.9164789)
+
+[node name="propeller_2" parent="fat boy/Armature/Skeleton3D" index="0" unique_id=1856477853]
+transform = Transform3D(1, 2.1316284e-14, 2.3841858e-07, 6.0279625e-08, 0.96751034, -0.2528312, -2.3067244e-07, 0.25283113, 0.96751034, 1.31660735e-14, 0.94040287, 0.11426321)
+
+[node name="propeller" parent="fat boy/Armature/Skeleton3D/propeller_2" index="0" unique_id=380128687]
+transform = Transform3D(1, -1.0303991e-15, -2.3841855e-07, -4.5401436e-15, 1, -2.3364553e-08, 2.3841855e-07, 2.3364553e-08, 1, -4.008378e-10, -0.95530194, 0.0016812569)
+
+[node name="fart particles" type="GPUParticles3D" parent="fat boy" unique_id=456061521]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 2.7130033e-08, 0.17221938, -0.3103314)
+emitting = false
+amount = 16
+lifetime = 0.25
+one_shot = true
+explosiveness = 0.25
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_rdx4y")
+draw_pass_1 = SubResource("BoxMesh_wv1mm")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1592340453]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5026611, 0)
+shape = SubResource("CapsuleShape3D_a20st")
+
+[node name="dash timer" type="Timer" parent="." unique_id=1359425904]
+wait_time = 0.5
+one_shot = true
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1884799332]
+root_node = NodePath("../fat boy")
+tree_root = SubResource("AnimationNodeBlendTree_uaaxc")
+anim_player = NodePath("../fat boy/AnimationPlayer")
+parameters/fart/active = false
+parameters/fart/internal_active = false
+parameters/fart/request = 0
+"parameters/walk mix/blend_amount" = 0.0
+"parameters/gound trans/current_state" = "on ground"
+"parameters/gound trans/transition_request" = ""
+"parameters/gound trans/current_index" = 0
+parameters/jump/active = false
+parameters/jump/internal_active = false
+parameters/jump/request = 0
+
+[editable path="fat boy"]
